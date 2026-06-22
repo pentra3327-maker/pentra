@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENTRA — Your Network Deserves an Immune System</title>
+  <meta name="description" content="PENTRA's ADIS is an Adaptive Digital Immune System that autonomously detects, investigates, and neutralizes cyber threats — inspired by the human immune system. Built in Amman, Jordan. Serving MENA." />
+  <meta name="theme-color" content="#06090f" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PENTRA — Adaptive Digital Immune System" />
+  <meta property="og:description" content="Not another tool. A different approach entirely. Built in Jordan, serving MENA." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts (Bebas Neue / Inter / JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: true },
+      theme: { extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Bebas Neue"', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }},
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="bg-[#06090f] text-[#F8FAFC] overflow-x-hidden font-sans">
+  <!-- Grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ─────────────────────────── NAV ─────────────────────────── -->
+  <header data-navbar class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+      <a href="#hero" class="focus:outline-none inline-flex items-center gap-3" aria-label="PENTRA home">
+        <span class="tracking-tight text-[#F8FAFC]" style="font-family:var(--font-primary);font-size:18px;font-weight:800;letter-spacing:-0.02em;">PENTRA</span>
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+          <defs>
+            <linearGradient id="shieldNav" x1="24" y1="44" x2="24" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E3A5F" /><stop offset="50%" stop-color="#4A148C" /><stop offset="100%" stop-color="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <path d="M24 4L8 10V22C8 32 16 40 24 44C32 40 40 32 40 22V10L24 4Z" stroke="url(#shieldNav)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M18 16H26C28.2 16 30 17.8 30 20C30 22.2 28.2 24 26 24H20V16M20 24V32" stroke="url(#shieldNav)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M22 20H24" stroke="url(#shieldNav)" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+        </svg>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-10">
+        <a href="#problem" class="nav-link">The Problem</a>
+        <a href="#solution" class="nav-link">ADIS</a>
+        <a href="#founders" class="nav-link">Team</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-5">
+        <div class="hidden md:flex items-center gap-2 font-mono text-[11px] text-[#475569]">
+          <span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-pulse"></span>
+          <span class="tracking-[0.2em]">AMMAN · JORDAN</span>
+        </div>
+        <a href="#contact" class="hidden sm:inline-block font-mono text-xs tracking-[0.15em] uppercase text-white bg-[#7C3AED] px-5 py-2.5 hover:bg-[#6D28D9] transition-colors">Get in Touch</a>
+        <button data-nav-toggle aria-expanded="false" aria-label="Toggle navigation" class="lg:hidden text-white focus:outline-none">
+          <svg data-icon-menu width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
+          <svg data-icon-close class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div data-mobile-menu class="hidden lg:hidden bg-[#06090f] border-t border-[#1a2640] px-6 py-5 space-y-4">
+      <a href="#problem" class="block w-full text-left font-mono text-[11px] text-[#64748B] hover:text-white tracking-[0.2em] uppercase py-2 transition-colors">The Problem</a>
+      <a href="#solution" class="block w-full text-left font-mono text-[11px] text-[#64748B] hover:text-white tracking-[0.2em] uppercase py-2 transition-colors">ADIS</a>
+      <a href="#founders" class="block w-full text-left font-mono text-[11px] text-[#64748B] hover:text-white tracking-[0.2em] uppercase py-2 transition-colors">Team</a>
+      <a href="#contact" class="block w-full text-left font-mono text-[11px] text-[#64748B] hover:text-white tracking-[0.2em] uppercase py-2 transition-colors">Contact</a>
+      <a href="#contact" class="block text-center w-full font-mono text-xs tracking-[0.15em] uppercase text-white bg-[#7C3AED] px-5 py-3 hover:bg-[#6D28D9] transition-colors">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- ─────────────────────────── HERO ─────────────────────────── -->
+  <section id="hero" class="relative h-screen min-h-[720px] flex flex-col overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 bg-[#04060c]">
+      <div class="absolute top-1/2 right-1/3 w-[1000px] h-[1000px] rounded-full blur-[160px] -translate-y-1/2" style="background:rgba(124,58,237,0.07)"></div>
+      <div class="absolute bottom-0 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px]" style="background:rgba(30,58,95,0.15)"></div>
+      <div class="absolute inset-0 opacity-[0.035]" style="background-image:radial-gradient(circle at 1px 1px, #7C3AED 1px, transparent 0);background-size:52px 52px;"></div>
+      <!-- Network lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.07]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <circle cx="68%" cy="28%" r="3" fill="#7C3AED"><animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="78%" cy="52%" r="2" fill="#A78BFA"><animate attributeName="opacity" values="0.4;1;0.4" dur="4s" begin="1s" repeatCount="indefinite"/></circle>
+        <circle cx="60%" cy="65%" r="1.5" fill="#7C3AED"><animate attributeName="opacity" values="0.4;1;0.4" dur="5s" begin="0.5s" repeatCount="indefinite"/></circle>
+        <circle cx="85%" cy="38%" r="2" fill="#A78BFA"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.5s" begin="2s" repeatCount="indefinite"/></circle>
+        <line x1="68%" y1="28%" x2="78%" y2="52%" stroke="#7C3AED" stroke-width="0.5"/>
+        <line x1="78%" y1="52%" x2="60%" y2="65%" stroke="#7C3AED" stroke-width="0.5"/>
+        <line x1="68%" y1="28%" x2="85%" y2="38%" stroke="#7C3AED" stroke-width="0.5"/>
+        <line x1="85%" y1="38%" x2="78%" y2="52%" stroke="#7C3AED" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="scan-line absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 flex-1 flex flex-col justify-end max-w-[1600px] mx-auto w-full px-6 lg:px-10 pb-24 pt-36">
+      <div class="hero-anim">
+        <div class="section-marker mb-6"><span>EST. 2024 · AMMAN, JORDAN</span></div>
+
+        <h1 class="font-display text-[13vw] md:text-[10vw] lg:text-[8.5vw] leading-[0.88] mb-8 max-w-5xl">
+          <span class="block">YOUR NETWORK</span>
+          <span class="block text-stroke-silver">DESERVES AN</span>
+          <span class="block">IMMUNE <span class="text-[#7C3AED]">SYSTEM.</span></span>
+        </h1>
+
+        <p class="max-w-lg text-[#94A3B8] text-base md:text-lg leading-relaxed font-light">
+          PENTRA's ADIS autonomously detects, investigates, and neutralizes cyber threats — inspired by how the human body fights infection. Before damage compounds.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#problem" class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#94A3B8] border border-[#1a2640] px-6 py-3 hover:border-[#7C3AED]/40 hover:text-white transition-all">Learn the Story</a>
+          <a href="#contact" class="pulse-violet font-mono text-[11px] tracking-[0.2em] uppercase text-white bg-[#7C3AED] px-6 py-3 hover:bg-[#6D28D9] transition-colors">Get in Touch</a>
+        </div>
+
+        <!-- ADIS badge -->
+        <div class="mt-16 flex items-center gap-4">
+          <div class="flex -space-x-1">
+            <div class="w-8 h-8 rounded-full border border-[#06090f] flex items-center justify-center" style="background:#1E3A5F"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+            <div class="w-8 h-8 rounded-full border border-[#06090f] flex items-center justify-center" style="background:#4A148C"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+            <div class="w-8 h-8 rounded-full border border-[#06090f] flex items-center justify-center" style="background:#7C3AED"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase">Adaptive Digital Immune System</div>
+            <div class="font-mono text-[11px] text-[#94A3B8] tracking-wide">ADIS — MVP Phase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="relative border-t border-white/5 bg-black/55 backdrop-blur-sm py-3 overflow-hidden z-10">
+      <div class="marquee-track font-display text-sm tracking-[0.3em] text-[#2d3f55]" data-ticker>
+        <!-- items injected by JS (duplicated for seamless loop) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── STATS ─────────────────────────── -->
+  <section class="border-y border-[#1a2640] bg-[#030507]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      <div class="reveal-stagger grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
+        <div class="border-l border-[#1a2640] pl-6">
+          <div class="font-display text-6xl md:text-7xl text-[#7C3AED]" data-count="207" data-suffix="">207</div>
+          <div class="font-mono text-[11px] text-[#475569] tracking-[0.18em] uppercase mt-2 leading-relaxed">Avg days to breach detection</div>
+        </div>
+        <div class="border-l border-[#1a2640] pl-6">
+          <div class="font-display text-6xl md:text-7xl text-[#F8FAFC]" data-count="95" data-suffix="%">95%</div>
+          <div class="font-mono text-[11px] text-[#475569] tracking-[0.18em] uppercase mt-2 leading-relaxed">SOC alerts are false positives</div>
+        </div>
+        <div class="border-l border-[#1a2640] pl-6">
+          <div class="font-display text-6xl md:text-7xl text-[#F8FAFC]" data-count="3.5" data-suffix="M">3.5M</div>
+          <div class="font-mono text-[11px] text-[#475569] tracking-[0.18em] uppercase mt-2 leading-relaxed">Unfilled security roles globally</div>
+        </div>
+        <div class="border-l border-[#1a2640] pl-6">
+          <div class="font-display text-6xl md:text-7xl text-[#F8FAFC]" data-count="4.4" data-suffix="M">4.4M</div>
+          <div class="font-mono text-[11px] text-[#475569] tracking-[0.18em] uppercase mt-2 leading-relaxed">Avg breach cost in USD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── PROBLEM ─────────────────────────── -->
+  <section id="problem" class="py-28 lg:py-36 bg-[#06090f]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal grid lg:grid-cols-12 gap-8 mb-20">
+        <div class="lg:col-span-5">
+          <div class="section-marker mb-6"><span>01 — The Invisible War</span></div>
+          <h2 class="font-display text-6xl md:text-7xl lg:text-8xl leading-[0.9]">
+            While you sleep,<br />
+            <span class="text-stroke-silver">someone is</span><br />
+            <span class="text-[#7C3AED]">already inside.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 flex flex-col justify-end">
+          <p class="text-[#94A3B8] text-lg leading-relaxed">
+            The average attacker dwells inside a network for <span class="text-white font-semibold">207 days</span> before detection. In that time, they map infrastructure, steal credentials, and exfiltrate data — all while your monitoring tools stay quiet.
+          </p>
+        </div>
+      </div>
+
+      <!-- 207-day timeline -->
+      <div class="reveal mb-20">
+        <div class="relative pt-10">
+          <div class="absolute top-10 left-0 right-0 h-px bg-gradient-to-r from-[#1a2640] via-[#7C3AED] to-[#DC2626]"></div>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-y-8 gap-x-4">
+            <div class="text-center col-span-1 last:col-span-2 md:last:col-span-1">
+              <div class="rounded-full mx-auto mb-4 relative z-10" style="background-color:#1E3A5F;width:16px;height:16px"></div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">Day 1</div>
+              <div class="font-display text-xl leading-none text-white">Initial Breach</div>
+              <div class="text-xs mt-1.5 leading-snug text-[#475569]">Network looks normal</div>
+            </div>
+            <div class="text-center col-span-1 last:col-span-2 md:last:col-span-1">
+              <div class="rounded-full mx-auto mb-4 relative z-10" style="background-color:#4A148C;width:18px;height:18px"></div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">Day 30</div>
+              <div class="font-display text-xl leading-none text-white">Reconnaissance</div>
+              <div class="text-xs mt-1.5 leading-snug text-[#475569]">Mapping infrastructure</div>
+            </div>
+            <div class="text-center col-span-1 last:col-span-2 md:last:col-span-1">
+              <div class="rounded-full mx-auto mb-4 relative z-10" style="background-color:#7C3AED;width:22px;height:22px"></div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">Day 90</div>
+              <div class="font-display text-xl leading-none text-white">Lateral Movement</div>
+              <div class="text-xs mt-1.5 leading-snug text-[#475569]">Spreading silently</div>
+            </div>
+            <div class="text-center col-span-1 last:col-span-2 md:last:col-span-1">
+              <div class="rounded-full mx-auto mb-4 relative z-10 animate-pulse" style="background-color:#F59E0B;width:24px;height:24px"></div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">Day 150</div>
+              <div class="font-display text-xl leading-none text-white">Data Exfiltration</div>
+              <div class="text-xs mt-1.5 leading-snug text-[#475569]">Still undetected</div>
+            </div>
+            <div class="text-center col-span-1 last:col-span-2 md:last:col-span-1">
+              <div class="rounded-full mx-auto mb-4 relative z-10 animate-pulse" style="background-color:#DC2626;width:28px;height:28px"></div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">Day 207</div>
+              <div class="font-display text-xl leading-none text-[#DC2626]">DETECTION</div>
+              <div class="text-xs mt-1.5 leading-snug text-[#F59E0B] font-semibold">Damage is done</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem cards -->
+      <div class="reveal-stagger grid md:grid-cols-3 gap-6 lg:gap-8">
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-11 h-11 mb-6 bg-[#7C3AED]/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="font-display text-3xl text-[#7C3AED] mb-2">207 Days</div>
+          <h3 class="font-display text-3xl text-white mb-4">The Time Gap</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-5">That is not detection. That is surrender. Global organizations spend nearly seven months unaware that an adversary has already won. The clock is always running against you.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.15em] italic">Global average dwell time before breach discovery</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-11 h-11 mb-6 bg-[#7C3AED]/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          </div>
+          <div class="font-display text-3xl text-[#7C3AED] mb-2">Alert Fatigue</div>
+          <h3 class="font-display text-3xl text-white mb-4">The Noise Crisis</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-5">Security teams receive thousands of alerts daily. When 95% are false positives, real threats drown in the noise. Vigilance becomes exhaustion. Analysts become numb.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.15em] italic">SOC analysts face overwhelming false-positive volumes</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-11 h-11 mb-6 bg-[#7C3AED]/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="font-display text-3xl text-[#7C3AED] mb-2">3.5M Gap</div>
+          <h3 class="font-display text-3xl text-white mb-4">Not Enough Defenders</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-5">There are not enough qualified security professionals to staff every SOC — especially in emerging markets where demand outpaces supply by orders of magnitude. The gap grows every year.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.15em] italic">Millions of unfilled cybersecurity positions globally</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── SOLUTION ─────────────────────────── -->
+  <section id="solution" class="py-28 lg:py-36 border-t border-[#1a2640] bg-[#030507]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal grid lg:grid-cols-12 gap-8 mb-20">
+        <div class="lg:col-span-6">
+          <div class="section-marker mb-6"><span>02 — The Solution</span></div>
+          <h2 class="font-display text-6xl md:text-7xl lg:text-8xl leading-[0.9]">
+            Meet ADIS.<br />
+            <span class="text-stroke-silver">The first system</span><br />
+            that <span class="text-[#7C3AED]">learns your rhythm.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8 flex flex-col justify-end">
+          <p class="text-[#94A3B8] text-lg leading-relaxed mb-4">
+            ADIS — Adaptive Digital Immune System — draws from biological immunity. It learns what normal looks like across your unique network, identifies deviations, and responds autonomously before damage compounds.
+          </p>
+          <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase">Adaptive · Intelligent · Autonomous</div>
+        </div>
+      </div>
+
+      <div class="reveal-stagger grid md:grid-cols-3 gap-6 lg:gap-8">
+        <article class="info-card notch-corner p-8 group">
+          <div class="font-mono text-[10px] text-[#475569] tracking-[0.25em] mb-6">// STEP 01</div>
+          <div class="w-11 h-11 mb-6 flex items-center justify-center" style="background:linear-gradient(to bottom right,#4A148C,#7C3AED)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+          </div>
+          <h3 class="font-display text-5xl text-white mb-4">LEARN</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed">ADIS builds an intimate baseline of your unique network environment. Every user, device, and transaction pattern becomes part of its behavioral model. It learns what "normal" looks like — precisely.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="font-mono text-[10px] text-[#475569] tracking-[0.25em] mb-6">// STEP 02</div>
+          <div class="w-11 h-11 mb-6 flex items-center justify-center" style="background:linear-gradient(to bottom right,#4A148C,#7C3AED)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="font-display text-5xl text-white mb-4">DETECT</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed">When activity deviates — even subtly — ADIS identifies the anomaly in real-time. Not by matching known threats against signatures, but by recognizing what simply does not belong.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="font-mono text-[10px] text-[#475569] tracking-[0.25em] mb-6">// STEP 03</div>
+          <div class="w-11 h-11 mb-6 flex items-center justify-center" style="background:linear-gradient(to bottom right,#4A148C,#7C3AED)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          </div>
+          <h3 class="font-display text-5xl text-white mb-4">DEFEND</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed">Containment, investigation, and neutralization begin before human intervention is required. Machine-speed defense. Sub-second response. No shift changes. No approval chains.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── FOUNDERS ─────────────────────────── -->
+  <section id="founders" class="py-28 lg:py-36 border-t border-[#1a2640] bg-[#06090f]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal grid lg:grid-cols-12 gap-8 mb-20">
+        <div class="lg:col-span-7">
+          <div class="section-marker mb-6"><span>03 — The Founders</span></div>
+          <h2 class="font-display text-6xl md:text-7xl lg:text-8xl leading-[0.9]">
+            Built by <span class="text-[#7C3AED]">defenders,</span><br />
+            <span class="text-stroke-silver">for defenders.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-end">
+          <p class="text-[#94A3B8] text-base leading-relaxed">
+            We did not start from a boardroom. We started from the trenches — seeing organizations forced to choose between security they could not afford and affordability that left them exposed.
+          </p>
+        </div>
+      </div>
+
+      <!-- Flip cards -->
+      <div class="reveal-stagger grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+        <!-- Founder 1 -->
+        <div class="flip-card h-[560px]" data-flip>
+          <div class="flip-card-inner w-full h-full">
+            <div class="flip-face flip-front info-card flex flex-col">
+              <div class="relative overflow-hidden" style="height:65%">
+                <img src="https://images.unsplash.com/photo-1773432334282-200d66fc5777?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzc21hbiUyMHBvcnRyYWl0JTIwbWlkZGxlJTIwZWFzdGVybnxlbnwxfHx8fDE3ODIwNzMzNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="ABDULAZIZ ALJOHRY" class="w-full h-full object-cover img-noir" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08101e] via-transparent to-transparent"></div>
+                <div class="absolute top-4 left-4 font-mono text-[10px] text-[#7C3AED] tracking-[0.2em]">/ 01</div>
+                <div class="absolute top-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-sm font-mono text-[10px] text-white tracking-[0.15em]">CO-FOUNDER</div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display text-3xl leading-none">ABDULAZIZ ALJOHRY</h3>
+                  <p class="text-[#475569] text-[11px] mt-1.5 font-mono tracking-wider uppercase">Strategy &amp; Business Development</p>
+                </div>
+                <div class="flex items-center justify-between mt-4 pt-4 border-t border-[#1a2640]">
+                  <span class="font-mono text-[10px] text-[#334155] tracking-[0.15em]">PENTRA · STRATEGY</span>
+                  <span class="font-mono text-[10px] text-[#7C3AED] tracking-[0.15em]">TAP →</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-face flip-back info-card p-7 flex flex-col bg-[#0b1422]">
+              <div class="font-mono text-[10px] text-[#7C3AED] tracking-[0.2em] uppercase mb-3">/ ABDULAZIZ — Profile</div>
+              <h3 class="font-display text-2xl mb-4 text-white">About</h3>
+              <p class="text-[#94A3B8] text-sm leading-relaxed flex-1">Abdulaziz brings a deep understanding of the cybersecurity landscape in Jordan and the broader MENA region. He believes every organization deserves world-class security, regardless of budget or geography. At PENTRA, he builds partnerships that make adaptive security accessible to underserved markets.</p>
+              <div class="mt-6 pt-5 border-t border-[#1a2640] space-y-3">
+                <a href="mailto:aljohry7abd@gmail.com" data-flip-link class="flex items-center gap-2 text-[#64748B] hover:text-[#7C3AED] transition-colors font-mono text-[11px] tracking-wide">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  aljohry7abd@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/abdalazez-aljohry-909116363/" target="_blank" rel="noopener noreferrer" data-flip-link class="flex items-center gap-2 text-[#64748B] hover:text-[#7C3AED] transition-colors font-mono text-[11px] tracking-wide">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  LinkedIn Profile
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Founder 2 -->
+        <div class="flip-card h-[560px]" data-flip>
+          <div class="flip-card-inner w-full h-full">
+            <div class="flip-face flip-front info-card flex flex-col">
+              <div class="relative overflow-hidden" style="height:65%">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjB0ZWNoJTIwZW50cmVwcmVuZXVyJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzgyMDczMzcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="MOHAMMAD THEEB" class="w-full h-full object-cover img-noir" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08101e] via-transparent to-transparent"></div>
+                <div class="absolute top-4 left-4 font-mono text-[10px] text-[#7C3AED] tracking-[0.2em]">/ 02</div>
+                <div class="absolute top-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-sm font-mono text-[10px] text-white tracking-[0.15em]">CO-FOUNDER</div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display text-3xl leading-none">MOHAMMAD THEEB</h3>
+                  <p class="text-[#475569] text-[11px] mt-1.5 font-mono tracking-wider uppercase">Technology &amp; Product Architecture</p>
+                </div>
+                <div class="flex items-center justify-between mt-4 pt-4 border-t border-[#1a2640]">
+                  <span class="font-mono text-[10px] text-[#334155] tracking-[0.15em]">PENTRA · TECHNOLOGY</span>
+                  <span class="font-mono text-[10px] text-[#7C3AED] tracking-[0.15em]">TAP →</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip-face flip-back info-card p-7 flex flex-col bg-[#0b1422]">
+              <div class="font-mono text-[10px] text-[#7C3AED] tracking-[0.2em] uppercase mb-3">/ MOHAMMAD — Profile</div>
+              <h3 class="font-display text-2xl mb-4 text-white">About</h3>
+              <p class="text-[#94A3B8] text-sm leading-relaxed flex-1">Mohammad's vision for ADIS draws from biological immune systems — learning, adapting, and responding autonomously. At PENTRA, he leads technical development of systems that understand what normal looks like and identify deviations with precision. His philosophy: security must evolve as fast as threats do.</p>
+              <div class="mt-6 pt-5 border-t border-[#1a2640] space-y-3">
+                <a href="mailto:mhmd.theeb030@gmail.com" data-flip-link class="flex items-center gap-2 text-[#64748B] hover:text-[#7C3AED] transition-colors font-mono text-[11px] tracking-wide">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  mhmd.theeb030@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/mohammad-theeb/" target="_blank" rel="noopener noreferrer" data-flip-link class="flex items-center gap-2 text-[#64748B] hover:text-[#7C3AED] transition-colors font-mono text-[11px] tracking-wide">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  LinkedIn Profile
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote panel -->
+      <div class="reveal booking-frame p-8 lg:p-12 max-w-4xl mx-auto">
+        <div class="font-mono text-[10px] text-[#7C3AED] tracking-[0.2em] uppercase mb-4">// Founders Note</div>
+        <p class="text-lg md:text-xl text-[#94A3B8] italic leading-[1.65] mb-5">
+          "We founded PENTRA because we lived the problem. We saw organizations — especially in our region — being forced to choose between security they could not afford and affordability that left them exposed. We knew there had to be a third path."
+        </p>
+        <p class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase text-right">Abdulaziz Aljohry &amp; Mohammad Theeb</p>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="reveal-stagger mt-12 flex flex-wrap justify-center gap-5">
+        <div class="flex items-center gap-3 px-6 py-3 bg-[#030507] border border-[#1a2640]">
+          <div class="w-1.5 h-1.5 rounded-full" style="background-color:#F59E0B"></div>
+          <span class="font-mono text-[11px] text-[#94A3B8] tracking-[0.15em]">Backed by Orange Corner Jordan</span>
+        </div>
+        <div class="flex items-center gap-3 px-6 py-3 bg-[#030507] border border-[#1a2640]">
+          <div class="w-1.5 h-1.5 rounded-full" style="background-color:#10B981"></div>
+          <span class="font-mono text-[11px] text-[#94A3B8] tracking-[0.15em]">Founded in Amman, Jordan</span>
+        </div>
+        <div class="flex items-center gap-3 px-6 py-3 bg-[#030507] border border-[#1a2640]">
+          <div class="w-1.5 h-1.5 rounded-full" style="background-color:#7C3AED"></div>
+          <span class="font-mono text-[11px] text-[#94A3B8] tracking-[0.15em]">Pre-Seed · MVP Development</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── DIFFERENTIATION ─────────────────────────── -->
+  <section class="py-28 lg:py-36 border-t border-[#1a2640] bg-[#030507]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal grid lg:grid-cols-12 gap-8 mb-20">
+        <div class="lg:col-span-5">
+          <div class="section-marker mb-6"><span>04 — Why PENTRA</span></div>
+          <h2 class="font-display text-6xl md:text-7xl lg:text-8xl leading-[0.9]">
+            Not another tool.<br />
+            <span class="text-stroke-silver">A different</span><br />
+            <span class="text-[#7C3AED]">approach entirely.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 flex flex-col justify-end">
+          <p class="text-[#94A3B8] text-lg leading-relaxed">
+            Organizations choose PENTRA not because we have the biggest marketing budget, but because we solve the actual problem — not the symptom. Adaptive intelligence built for the realities of this region.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-stagger grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-1 h-8 bg-[#7C3AED] mb-6"></div>
+          <h3 class="font-display text-3xl text-white mb-4">Precision Defense</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-4">Industry-leading detection with minimal false positives. Every alert your team receives demands attention. We ensure it does — so analysts hunt threats, not phantoms.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.12em] italic">Reduce noise. Increase confidence. Stop chasing ghosts.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-1 h-8 bg-[#7C3AED] mb-6"></div>
+          <h3 class="font-display text-3xl text-white mb-4">Autonomy in Action</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-4">Machine-speed response that acts while you deliberate. ADIS does not wait for shift changes, approval chains, or morning briefings. It responds when the threat arrives.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.12em] italic">Detection to containment in sub-second timeframes.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-1 h-8 bg-[#7C3AED] mb-6"></div>
+          <h3 class="font-display text-3xl text-white mb-4">Built for This Region</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-4">Native Arabic support throughout. Local pricing models that respect regional economics. Architecture designed for Central Bank of Jordan compliance and MENA regulatory frameworks.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.12em] italic">Global capability. Local accessibility. Regional relevance.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-1 h-8 bg-[#7C3AED] mb-6"></div>
+          <h3 class="font-display text-3xl text-white mb-4">True Partnership</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-4">We do not sell and disappear. We integrate with your team, understand your specific context, and evolve alongside your changing threat landscape. Your success is our only metric.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.12em] italic">Onboarding. Optimization. Direct founder access.</p>
+        </article>
+        <article class="info-card notch-corner p-8 group">
+          <div class="w-1 h-8 bg-[#7C3AED] mb-6"></div>
+          <h3 class="font-display text-3xl text-white mb-4">Self-Evolving Intelligence</h3>
+          <p class="text-[#94A3B8] text-sm leading-relaxed mb-4">Our engine improves with every event it processes. Each anomaly detected, each pattern learned, each response executed makes ADIS smarter. Today's system outperforms yesterday's.</p>
+          <p class="font-mono text-[10px] text-[#334155] tracking-[0.12em] italic">Static tools decay. Adaptive systems mature.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── TARGET MARKET ─────────────────────────── -->
+  <section class="py-28 lg:py-36 border-t border-[#1a2640] bg-[#06090f]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal text-center mb-20">
+        <div class="section-marker mb-6 justify-center"><span>05 — Who We Protect</span></div>
+        <h2 class="font-display text-6xl md:text-7xl lg:text-8xl leading-[0.9]">
+          Built for those who<br />
+          <span class="text-[#7C3AED]">cannot afford</span> to be wrong.
+        </h2>
+      </div>
+
+      <div class="reveal-stagger grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="info-card notch-corner p-8 text-center group">
+          <div class="w-14 h-14 mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(to bottom right,#1E3A5F,#7C3AED)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-2">Financial Services</h3>
+          <p class="text-[#64748B] text-sm leading-snug">Banks, fintech, insurance, investment firms</p>
+        </div>
+        <div class="info-card notch-corner p-8 text-center group">
+          <div class="w-14 h-14 mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(to bottom right,#1E3A5F,#7C3AED)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-2">Healthcare</h3>
+          <p class="text-[#64748B] text-sm leading-snug">Hospitals, clinics, pharmaceutical, healthtech</p>
+        </div>
+        <div class="info-card notch-corner p-8 text-center group">
+          <div class="w-14 h-14 mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(to bottom right,#1E3A5F,#7C3AED)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-2">Critical Infrastructure</h3>
+          <p class="text-[#64748B] text-sm leading-snug">Energy, utilities, telecom, transport</p>
+        </div>
+        <div class="info-card notch-corner p-8 text-center group">
+          <div class="w-14 h-14 mx-auto mb-4 flex items-center justify-center" style="background:linear-gradient(to bottom right,#1E3A5F,#7C3AED)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-2">Enterprise &amp; Gov</h3>
+          <p class="text-[#64748B] text-sm leading-snug">Large organizations handling sensitive data at scale</p>
+        </div>
+      </div>
+
+      <div class="reveal text-center">
+        <p class="font-display text-3xl md:text-4xl text-[#94A3B8] max-w-3xl mx-auto leading-[1.1]">
+          Starting with <span class="text-white">Jordan's financial sector.</span> Building for <span class="text-[#7C3AED]">emerging markets worldwide.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── CONTACT ─────────────────────────── -->
+  <section id="contact" class="py-28 lg:py-36 border-t border-[#1a2640] bg-[#030507]">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="reveal grid lg:grid-cols-12 gap-8 mb-16">
+        <div class="lg:col-span-9">
+          <div class="section-marker mb-6"><span>06 — Begin the Conversation</span></div>
+          <h2 class="font-display text-6xl md:text-7xl lg:text-[7.5rem] leading-[0.88]">
+            STOP WAITING.<br />
+            <span class="text-stroke-silver">START</span> <span class="text-[#7C3AED]">DEFENDING.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Direct contact panel -->
+        <div class="reveal booking-frame p-8 lg:p-12">
+          <div class="font-mono text-[11px] text-[#7C3AED] tracking-[0.2em] uppercase mb-2">// Direct Contact</div>
+          <h3 class="font-display text-4xl mb-2 text-white">LET'S TALK SECURITY</h3>
+          <p class="text-[#94A3B8] text-sm mb-10 leading-relaxed">No forms. No pressure. Whether you are exploring solutions, facing a specific challenge, or simply curious — we are here. We respond personally.</p>
+
+          <div class="space-y-8">
+            <a href="mailto:aljohry7abd@gmail.com" class="flex items-center gap-5 group">
+              <div class="w-11 h-11 bg-[#7C3AED]/10 border border-[#7C3AED]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7C3AED]/20 transition-colors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase mb-0.5">Email</div>
+                <div class="font-display text-xl text-white link-underline-violet">aljohry7abd@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/962780519993" target="_blank" rel="noopener noreferrer" class="flex items-center gap-5 group">
+              <div class="w-11 h-11 bg-[#7C3AED]/10 border border-[#7C3AED]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7C3AED]/20 transition-colors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase mb-0.5">WhatsApp</div>
+                <div class="font-display text-xl text-white link-underline-violet">+962 7 8051 9993</div>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/company/pentra-cyber/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-5 group">
+              <div class="w-11 h-11 bg-[#7C3AED]/10 border border-[#7C3AED]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7C3AED]/20 transition-colors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase mb-0.5">LinkedIn</div>
+                <div class="font-display text-xl text-white link-underline-violet">pentra-cyber</div>
+              </div>
+            </a>
+            <a href="tel:+962780519993" class="flex items-center gap-5 group">
+              <div class="w-11 h-11 bg-[#7C3AED]/10 border border-[#7C3AED]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7C3AED]/20 transition-colors">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.7 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.27a2 2 0 0 1 2.11-.45c.92.33 1.88.57 2.88.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase mb-0.5">Phone</div>
+                <div class="font-display text-xl text-white link-underline-violet">+962 7 8051 9993</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right panel -->
+        <div class="reveal flex flex-col gap-6">
+          <div class="info-card notch-corner p-8">
+            <div class="font-mono text-[10px] text-[#7C3AED] tracking-[0.2em] uppercase mb-5">// What to expect</div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3 text-[#94A3B8] text-sm"><span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full flex-shrink-0 mt-1.5"></span>A real conversation — not a sales pitch</li>
+              <li class="flex items-start gap-3 text-[#94A3B8] text-sm"><span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full flex-shrink-0 mt-1.5"></span>A 30-minute no-obligation discovery call</li>
+              <li class="flex items-start gap-3 text-[#94A3B8] text-sm"><span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full flex-shrink-0 mt-1.5"></span>Honest assessment of whether ADIS fits your needs</li>
+              <li class="flex items-start gap-3 text-[#94A3B8] text-sm"><span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full flex-shrink-0 mt-1.5"></span>Direct access to the founders, every time</li>
+              <li class="flex items-start gap-3 text-[#94A3B8] text-sm"><span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full flex-shrink-0 mt-1.5"></span>Response within 24 hours, often sooner</li>
+            </ul>
+          </div>
+
+          <div class="info-card p-8 flex flex-col gap-6 flex-1">
+            <div>
+              <div class="font-mono text-[10px] text-[#475569] tracking-[0.2em] uppercase mb-3">// Our Commitment</div>
+              <p class="text-[#94A3B8] text-sm leading-relaxed">We founded PENTRA to solve a real problem in our region. Every conversation we have is a step toward building the security infrastructure that MENA organizations deserve.</p>
+            </div>
+            <a href="https://wa.me/962780519993" target="_blank" rel="noopener noreferrer" class="pulse-violet w-full bg-[#7C3AED] text-white py-5 font-display text-2xl tracking-wider hover:bg-[#6D28D9] transition-colors flex items-center justify-center gap-4">
+              <span>START THE CONVERSATION</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <p class="font-mono text-[10px] text-center text-[#334155] tracking-[0.15em] uppercase">No charge · No obligation · Always personal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── FOOTER ─────────────────────────── -->
+  <footer class="border-t border-[#1a2640] bg-[#02040a] py-16">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-3">
+            <span class="tracking-tight text-[#F8FAFC]" style="font-family:var(--font-primary);font-size:18px;font-weight:800;letter-spacing:-0.02em;">PENTRA</span>
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+              <defs><linearGradient id="shieldFoot" x1="24" y1="44" x2="24" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1E3A5F"/><stop offset="50%" stop-color="#4A148C"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+              <path d="M24 4L8 10V22C8 32 16 40 24 44C32 40 40 32 40 22V10L24 4Z" stroke="url(#shieldFoot)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 16H26C28.2 16 30 17.8 30 20C30 22.2 28.2 24 26 24H20V16M20 24V32" stroke="url(#shieldFoot)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M22 20H24" stroke="url(#shieldFoot)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+          </div>
+          <p class="font-mono text-[11px] text-[#475569] tracking-[0.15em] uppercase mt-4 mb-1">Adaptive Digital Immune Systems</p>
+          <p class="font-mono text-[10px] text-[#2d3f55] tracking-[0.12em]">© <span data-year>2026</span> PENTRA · Amman, Jordan</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[10px] text-[#7C3AED] tracking-[0.25em] uppercase mb-5">Navigate</h4>
+          <div class="space-y-3">
+            <a href="#problem" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider uppercase transition-colors text-left">The Problem</a>
+            <a href="#solution" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider uppercase transition-colors text-left">ADIS</a>
+            <a href="#founders" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider uppercase transition-colors text-left">Team</a>
+            <a href="#contact" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider uppercase transition-colors text-left">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[10px] text-[#7C3AED] tracking-[0.25em] uppercase mb-5">Connect</h4>
+          <div class="space-y-3">
+            <a href="mailto:aljohry7abd@gmail.com" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider transition-colors">Email</a>
+            <a href="https://wa.me/962780519993" target="_blank" rel="noopener noreferrer" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider transition-colors">WhatsApp</a>
+            <a href="https://www.linkedin.com/company/pentra-cyber/" target="_blank" rel="noopener noreferrer" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider transition-colors">LinkedIn</a>
+            <a href="tel:+962780519993" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider transition-colors">Phone</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[10px] text-[#7C3AED] tracking-[0.25em] uppercase mb-5">Company</h4>
+          <div class="space-y-3">
+            <p class="font-mono text-[11px] text-[#475569] tracking-wider">Orange Corner Jordan</p>
+            <p class="font-mono text-[11px] text-[#475569] tracking-wider">ADIS — MVP Phase</p>
+            <a href="privacy.html" class="block font-mono text-[11px] text-[#475569] hover:text-[#94A3B8] tracking-wider transition-colors">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[#1a2640] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-mono text-[10px] text-[#2d3f55] tracking-[0.2em] uppercase">PENTRA — Adaptive Security for a Hostile World</p>
+        <div class="flex items-center gap-2 font-mono text-[10px] text-[#2d3f55] tracking-[0.2em]">
+          <span class="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-pulse"></span>
+          <span>SYSTEMS ACTIVE · AMMAN, JO</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile WhatsApp FAB -->
+  <a href="https://wa.me/962780519993" target="_blank" rel="noopener noreferrer" class="lg:hidden fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#7C3AED] flex items-center justify-center shadow-xl shadow-[#7C3AED]/25 hover:scale-105 transition-transform">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
